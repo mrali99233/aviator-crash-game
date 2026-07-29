@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVIATOR // PRO CRASH MULTIPLIER GAME ENGINE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- TOP NAV HEADER -->
+        <header class="game-header">
+            <div class="header-brand">
+                <span class="plane-icon">✈️</span>
+                <h1>AVIATOR <span class="badge-pro">PRO MULTIPLIER</span></h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="wallet-pill">
+                    <span class="label">DEMO BALANCE:</span>
+                    <span class="amount" id="wallet-balance">$1,000.00</span>
+                </div>
+                <button id="btn-sound" class="btn-icon">🔊 SOUND ON</button>
+            </div>
+        </header>
+
+        <!-- MULTIPLIER HISTORY GRAPH BAR -->
+        <div class="history-bar" id="history-bar">
+            <!-- Dynamic pills like 1.45x, 2.80x, 12.40x rendered here -->
+        </div>
+
+        <!-- MAIN GAME CANVAS STAGE -->
+        <main class="canvas-stage">
+            <canvas id="aviator-canvas"></canvas>
+            
+            <!-- OVERLAY MULTIPLIER DISPLAY -->
+            <div class="multiplier-overlay" id="multiplier-overlay">
+                <div class="status-label" id="status-label">NEXT ROUND IN</div>
+                <div class="multiplier-val" id="multiplier-val">5.0s</div>
+                <div class="sub-label" id="sub-label">PLACE YOUR BETS</div>
+            </div>
+        </main>
+
+        <!-- BETTING CONTROL DASHBOARD -->
+        <footer class="bet-dashboard">
+            <div class="bet-card glass-panel">
+                <div class="bet-header">
+                    <span class="title">BETTING PANEL 1</span>
+                    <span class="fair-badge">🔒 Provably Fair HMAC-256</span>
+                </div>
+
+                <div class="bet-controls-row">
+                    <div class="amount-input-box">
+                        <label>BET AMOUNT ($)</label>
+                        <div class="input-stepper">
+                            <button class="step-btn" id="btn-minus">-</button>
+                            <input type="number" id="bet-amount-input" value="10.00" min="1" max="1000" step="5">
+                            <button class="step-btn" id="btn-plus">+</button>
+                        </div>
+                        <div class="quick-chips">
+                            <button class="quick-chip" data-add="10">+10</button>
+                            <button class="quick-chip" data-add="50">+50</button>
+                            <button class="quick-chip" data-add="100">+100</button>
+                            <button class="quick-chip" data-set="200">MAX</button>
+                        </div>
+                    </div>
+
+                    <div class="action-btn-box">
+                        <button id="btn-bet" class="btn-action btn-green">
+                            <span class="main-text">BET</span>
+                            <span class="sub-text" id="bet-sub-text">10.00 USD</span>
+                        </button>
+                        <button id="btn-cashout" class="btn-action btn-gold" style="display: none;">
+                            <span class="main-text">CASH OUT</span>
+                            <span class="sub-text" id="cashout-val">0.00 USD</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

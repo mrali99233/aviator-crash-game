@@ -1,0 +1,169 @@
+:root {
+    --bg-dark: #080a0f;
+    --bg-panel: rgba(15, 20, 30, 0.9);
+    --border-color: rgba(45, 55, 72, 0.8);
+    --accent-red: #ef4444;
+    --accent-red-glow: rgba(239, 68, 68, 0.4);
+    --accent-emerald: #10b981;
+    --accent-gold: #f59e0b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-main: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+}
+
+.game-header {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.plane-icon { font-size: 1.6rem; animation: floatPlane 2s infinite ease-in-out; }
+@keyframes floatPlane { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+.header-brand h1 { font-size: 1.2rem; font-weight: 900; letter-spacing: 1px; color: #ffffff; }
+.badge-pro { background: var(--accent-red); color: #ffffff; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; vertical-align: middle; }
+
+.header-right { display: flex; align-items: center; gap: 12px; }
+
+.wallet-pill {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--accent-emerald);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+.wallet-pill .label { color: var(--text-muted); font-size: 0.68rem; font-weight: 700; margin-right: 6px; }
+.wallet-pill .amount { color: var(--accent-emerald); font-weight: 800; }
+
+.btn-icon { background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-main); font-size: 0.75rem; font-weight: 700; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+
+/* History Bar */
+.history-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0;
+}
+
+.hist-pill {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.hist-pill.blue { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
+.hist-pill.purple { color: #c084fc; border-color: rgba(192, 132, 252, 0.4); }
+.hist-pill.gold { color: var(--accent-gold); border-color: rgba(245, 158, 11, 0.4); }
+
+/* Canvas Stage */
+.canvas-stage {
+    flex: 1;
+    background: #000000;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+#aviator-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.multiplier-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.status-label { font-size: 0.85rem; font-weight: 800; color: var(--text-muted); letter-spacing: 2px; }
+
+.multiplier-val {
+    font-size: 4.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 30px var(--accent-red-glow);
+    font-family: monospace;
+    line-height: 1;
+    margin: 6px 0;
+}
+
+.multiplier-overlay.crashed .multiplier-val {
+    color: var(--accent-red);
+    text-shadow: 0 0 40px var(--accent-red);
+}
+
+.multiplier-overlay.flying .multiplier-val {
+    color: #ffffff;
+}
+
+.sub-label { font-size: 0.9rem; font-weight: 800; color: var(--accent-gold); }
+
+/* Bet Dashboard */
+.bet-dashboard { display: flex; gap: 12px; }
+.glass-panel { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; flex: 1; }
+
+.bet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.bet-header .title { font-size: 0.78rem; font-weight: 800; color: var(--text-muted); }
+.fair-badge { font-size: 0.7rem; color: var(--accent-emerald); font-weight: 700; }
+
+.bet-controls-row { display: flex; gap: 16px; align-items: center; }
+.amount-input-box { flex: 1; }
+.amount-input-box label { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
+
+.input-stepper { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.step-btn { width: 34px; height: 34px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-weight: 800; cursor: pointer; }
+.input-stepper input { flex: 1; background: #000; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; text-align: center; color: #fff; font-weight: 800; font-size: 1rem; outline: none; }
+
+.quick-chips { display: flex; gap: 6px; }
+.quick-chip { flex: 1; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-main); font-size: 0.7rem; font-weight: 700; padding: 4px; cursor: pointer; }
+.quick-chip:hover { border-color: var(--accent-red); color: var(--accent-red); }
+
+.action-btn-box { width: 180px; }
+.btn-action { width: 100%; height: 75px; border: none; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s ease; }
+.btn-action:active { transform: scale(0.97); }
+
+.btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+
+.btn-action .main-text { font-size: 1.3rem; font-weight: 900; letter-spacing: 1px; }
+.btn-action .sub-text { font-size: 0.8rem; font-weight: 700; opacity: 0.9; }
+
+@media (max-width: 600px) {
+    .bet-controls-row { flex-direction: column; }
+    .action-btn-box { width: 100%; }
+    .multiplier-val { font-size: 3rem; }
+}
